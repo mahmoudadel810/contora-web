@@ -1,0 +1,64 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: var(--ct-radius-md),
+      outlined-outline-color: var(--ct-color-control-border),
+      outlined-hover-outline-color: var(--ct-color-text-secondary),
+      outlined-focus-outline-color: var(--ct-color-primary),
+      outlined-focus-outline-width: 2px,
+      outlined-label-text-color: var(--ct-color-text-secondary),
+      outlined-hover-label-text-color: var(--ct-color-text),
+      outlined-focus-label-text-color: var(--ct-color-primary-text),
+      outlined-input-text-color: var(--ct-color-text),
+      outlined-input-text-placeholder-color: var(--ct-color-text-secondary),
+      outlined-caret-color: var(--ct-color-primary),
+      outlined-error-outline-color: var(--ct-color-danger),
+      outlined-error-hover-outline-color: var(--ct-color-danger),
+      outlined-error-focus-outline-color: var(--ct-color-danger),
+      outlined-error-label-text-color: var(--ct-color-danger),
+      outlined-error-hover-label-text-color: var(--ct-color-danger),
+      outlined-error-focus-label-text-color: var(--ct-color-danger),
+      outlined-error-caret-color: var(--ct-color-danger),
+      error-text-color: var(--ct-color-danger),
+      leading-icon-color: var(--ct-color-text-secondary),
+      trailing-icon-color: var(--ct-color-text-secondary),
+    )
+  );
+  @include mat.select-overrides(
+    (
+      panel-background-color: var(--ct-color-surface-raised),
+      enabled-trigger-text-color: var(--ct-color-text),
+      enabled-arrow-color: var(--ct-color-text-secondary),
+      focused-arrow-color: var(--ct-color-primary),
+      invalid-arrow-color: var(--ct-color-danger),
+      placeholder-text-color: var(--ct-color-text-secondary),
+    )
+  );
+  @include mat.autocomplete-overrides(
+    (
+      background-color: var(--ct-color-surface-raised),
+    )
+  );
+  @include mat.datepicker-overrides(
+    (
+      calendar-container-background-color: var(--ct-color-surface-raised),
+      calendar-container-text-color: var(--ct-color-text),
+    )
+  );
+}
+
+.mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
+  background: var(--ct-color-surface);
+  border-radius: var(--ct-radius-md);
+}
+
+.ct-dense-fields {
+  @include mat.form-field-density(-3);
+  @include mat.select-density(-3);
+}
+
+.mat-mdc-dialog-container .mat-mdc-dialog-title + .mat-mdc-dialog-content.mat-mdc-dialog-content {
+  padding-top: var(--ct-space-2);
+}

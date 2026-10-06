@@ -1,0 +1,74 @@
+@keyframes ct-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ct-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ct-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.ct-fade-in {
+  animation: ct-fade-in var(--ct-motion-fast) var(--ct-ease) both;
+}
+
+.ct-slide-up {
+  animation: ct-slide-up var(--ct-motion-base) var(--ct-ease) both;
+}
+
+.ct-hover-lift {
+  transition:
+    transform var(--ct-motion-fast) var(--ct-ease),
+    box-shadow var(--ct-motion-fast) var(--ct-ease);
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-2px);
+    box-shadow: var(--ct-elevation-2);
+  }
+}
+
+.ct-skeleton-block,
+.ct-skeleton-bar {
+  animation: ct-shimmer 1.4s linear infinite;
+}
+[dir='rtl'] .ct-skeleton-block,
+[dir='rtl'] .ct-skeleton-bar {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-fade-in,
+  .ct-slide-up,
+  .ct-skeleton-block,
+  .ct-skeleton-bar {
+    animation: none;
+  }
+  .ct-hover-lift {
+    transition: none;
+
+    &:hover,
+    &:focus-within {
+      transform: none;
+    }
+  }
+}

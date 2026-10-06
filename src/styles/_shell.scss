@@ -1,0 +1,66 @@
+@use '@angular/material' as mat;
+
+.mat-sidenav.app-nav {
+  @include mat.sidenav-overrides(
+    (
+      container-background-color: var(--ct-color-b-side-bg),
+      container-text-color: var(--ct-color-b-side-text),
+      container-divider-color: var(--ct-color-b-side-border),
+    )
+  );
+  @include mat.list-overrides(
+    (
+      list-item-label-text-color: var(--ct-color-b-side-text),
+      list-item-leading-icon-color: var(--ct-color-b-side-text),
+      list-item-hover-label-text-color: var(--ct-color-b-side-active-text),
+      list-item-hover-leading-icon-color: var(--ct-color-b-side-active-text),
+      list-item-hover-state-layer-color: var(--ct-color-b-side-active-text),
+      list-item-focus-label-text-color: var(--ct-color-b-side-active-text),
+      list-item-focus-state-layer-color: var(--ct-color-b-side-active-text),
+      list-item-container-shape: var(--ct-radius-md),
+      active-indicator-shape: var(--ct-radius-md),
+    )
+  );
+  --ct-color-focus: var(--ct-mark-on-brand-1);
+  --mat-focus-indicator-border-color: var(--ct-mark-on-brand-1);
+  border-inline-end: 1px solid var(--ct-color-b-side-border);
+
+  .app-lockup {
+    color: var(--ct-color-b-side-active-text);
+    --ct-mark-1: var(--ct-mark-on-brand-1);
+    --ct-mark-2: var(--ct-mark-on-brand-2);
+    --ct-mark-3: var(--ct-mark-on-brand-3);
+  }
+
+  .mat-mdc-nav-list .mat-mdc-list-item {
+    inline-size: auto;
+    margin-inline: var(--ct-space-3);
+    margin-block-end: 2px;
+  }
+
+  .mat-mdc-nav-list .mat-mdc-list-item.active {
+    position: relative;
+    background: var(--ct-color-b-side-active-bg);
+    --mat-list-list-item-label-text-color: var(--ct-color-b-side-active-text);
+    --mat-list-list-item-leading-icon-color: var(--ct-color-b-side-active-text);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block: 8px;
+      inline-size: 4px;
+      border-start-end-radius: 4px;
+      border-end-end-radius: 4px;
+      background: var(--ct-color-b-side-indicator);
+    }
+
+    .mat-mdc-list-item-title {
+      font-weight: 600;
+    }
+  }
+
+  .mat-mdc-subheader {
+    color: var(--ct-color-b-side-muted);
+  }
+}

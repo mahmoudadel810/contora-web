@@ -1,0 +1,208 @@
+@mixin dark-elevation {
+  --ct-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ct-elevation-2: 0 6px 16px -4px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --ct-elevation-3: 0 20px 48px -8px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+:root {
+  color-scheme: light dark;
+
+  --ct-indigo-50: #eef1fe;
+  --ct-indigo-100: #dfe4fd;
+  --ct-indigo-200: #c3cbfa;
+  --ct-indigo-300: #9da9f5;
+  --ct-indigo-400: #7584ec;
+  --ct-indigo-500: #5566e3;
+  --ct-indigo-600: #3b4fd8;
+  --ct-indigo-700: #2f3fb8;
+  --ct-indigo-800: #283494;
+  --ct-indigo-900: #222b73;
+  --ct-indigo-950: #161b47;
+  --ct-teal-50: #e4f6f3;
+  --ct-teal-100: #c4ede7;
+  --ct-teal-300: #5ccfbe;
+  --ct-teal-400: #2cc2ae;
+  --ct-teal-500: #0e9f8e;
+  --ct-teal-600: #0b8577;
+  --ct-teal-700: #0a7266;
+  --ct-teal-800: #0a564f;
+  --ct-teal-900: #093d39;
+  --ct-neutral-0: #ffffff;
+  --ct-neutral-25: #fafbfd;
+  --ct-neutral-50: #f5f6fa;
+  --ct-neutral-100: #eceff5;
+  --ct-neutral-200: #dee2eb;
+  --ct-neutral-300: #c6ccd9;
+  --ct-neutral-400: #9aa2b5;
+  --ct-neutral-500: #6c7488;
+  --ct-neutral-600: #50586b;
+  --ct-neutral-700: #3a4153;
+  --ct-neutral-800: #262b3a;
+  --ct-neutral-900: #171b27;
+  --ct-neutral-950: #0f1221;
+
+  --ct-color-bg: light-dark(#f5f6fa, #0f1221);
+  --ct-color-surface: light-dark(#ffffff, #161a2b);
+  --ct-color-surface-sunken: light-dark(#eef0f5, #0c0f1b);
+  --ct-color-surface-raised: light-dark(#ffffff, #1e2336);
+  --ct-color-surface-hover: light-dark(#f3f5fa, #1c2134);
+  --ct-color-surface-selected: light-dark(#eef1fe, #232a52);
+  --ct-color-border: light-dark(#e2e6ee, #272d44);
+  --ct-color-border-strong: light-dark(#c6ccd9, #3a415e);
+  --ct-color-control-border: light-dark(#858da1, #737b96);
+  --ct-color-text: light-dark(#171b27, #e8ebf4);
+  --ct-color-text-secondary: light-dark(#50586b, #a7aec2);
+  --ct-color-text-disabled: light-dark(#868ea2, #6e7690);
+  --ct-color-primary: light-dark(#3b4fd8, #8e9bfa);
+  --ct-color-primary-hover: light-dark(#2f3fb8, #a9b3ff);
+  --ct-color-on-primary: light-dark(#ffffff, #10153f);
+  --ct-color-primary-text: light-dark(#3446c9, #a9b4ff);
+  --ct-color-primary-soft: light-dark(#eceffe, #252c5a);
+  --ct-color-on-primary-soft: light-dark(#2a39a8, #cdd3ff);
+  --ct-color-accent: light-dark(#0e9f8e, #2cc2ae);
+  --ct-color-accent-text: light-dark(#0a7266, #5ed6c5);
+  --ct-color-accent-soft: light-dark(#e4f6f3, #0f3733);
+  --ct-color-on-accent-soft: light-dark(#08625a, #8fe6d9);
+  --ct-color-success: light-dark(#1b7a3e, #6fd394);
+  --ct-color-success-soft: light-dark(#e5f4ea, #12301f);
+  --ct-color-warning: light-dark(#8a5000, #f4ba52);
+  --ct-color-warning-soft: light-dark(#fff2d9, #382a0e);
+  --ct-color-warning-border: light-dark(#f1c46a, #6b4e12);
+  --ct-color-danger: light-dark(#bf2630, #ff8c8f);
+  --ct-color-danger-soft: light-dark(#fdebec, #3b1719);
+  --ct-color-on-danger: light-dark(#ffffff, #2a0b0d);
+  --ct-color-info: light-dark(#1d5fb0, #86b7ff);
+  --ct-color-info-soft: light-dark(#e6effc, #13284a);
+  --ct-color-focus: light-dark(#3b4fd8, #a9b4ff);
+  --ct-color-scrim: light-dark(rgba(15, 18, 33, 0.4), rgba(4, 6, 14, 0.6));
+  --ct-color-inverse-surface: light-dark(#171b27, #e8ebf4);
+  --ct-color-on-inverse-surface: light-dark(#ffffff, #171b27);
+  --ct-color-star: light-dark(#a87400, #f4ba52);
+  --ct-color-surface-container-high: light-dark(#eceff5, #232838);
+  --ct-color-surface-container-highest: light-dark(#dee2eb, #272d44);
+
+  --ct-color-a-side-bg: light-dark(#ffffff, #131729);
+  --ct-color-a-side-text: light-dark(#3a4153, #c9cedd);
+  --ct-color-a-side-muted: light-dark(#6c7488, #8f97ae);
+  --ct-color-a-side-active-bg: light-dark(#eceffe, #252c5a);
+  --ct-color-a-side-active-text: light-dark(#2a39a8, #dde2ff);
+  --ct-color-a-side-border: light-dark(#e2e6ee, #232840);
+  --ct-color-b-side-bg: light-dark(#1e2670, #171c45);
+  --ct-color-b-side-text: light-dark(#dde2ff, #d5dafa);
+  --ct-color-b-side-muted: light-dark(#a3aceb, #9aa3e0);
+  --ct-color-b-side-active-bg: light-dark(#343d8c, #2b336e);
+  --ct-color-b-side-active-text: #ffffff;
+  --ct-color-b-side-border: light-dark(#2d3582, #252c5e);
+  --ct-color-b-side-indicator: #5ccfbe;
+  --ct-side-new-bg: light-dark(#ffffff, #e5e8ff);
+  --ct-side-new-fg: light-dark(#283494, #10153f);
+
+  --ct-mark-1: light-dark(#3b4fd8, #a9b4ff);
+  --ct-mark-2: light-dark(#7584ec, #6c7ceb);
+  --ct-mark-3: light-dark(#c3cbfa, #3a438a);
+  --ct-mark-on-brand-1: #ffffff;
+  --ct-mark-on-brand-2: #9da9f5;
+  --ct-mark-on-brand-3: #4b55b0;
+  --ct-paper-bg: light-dark(#ffffff, #1f2438);
+  --ct-paper-1: light-dark(color-mix(in srgb, #ffffff 70%, #c3cbfa), #2a3160);
+  --ct-paper-2: light-dark(color-mix(in srgb, #ffffff 45%, #c3cbfa), #20264a);
+  --ct-illus-1: light-dark(#eceffe, #1a1f3f);
+  --ct-illus-2: light-dark(#c3cbfa, #262d5c);
+  --ct-illus-3: light-dark(#dfe4fd, #1d2246);
+  --ct-illus-stroke: #7584ec;
+  --ct-viewer-page: #ffffff;
+  --ct-viewer-ink: #1a1d26;
+  --ct-viewer-ink-2: #2a2e3a;
+  --ct-viewer-ink-3: #5a6072;
+  --ct-viewer-rule: #9097a8;
+
+  --ct-file-pdf-bg: light-dark(#fde8e9, #3d191c);
+  --ct-file-pdf-fg: light-dark(#b8222c, #ff9296);
+  --ct-file-word-bg: light-dark(#e3edfc, #15294a);
+  --ct-file-word-fg: light-dark(#1b5aab, #8cbbff);
+  --ct-file-sheet-bg: light-dark(#e2f3e7, #12301f);
+  --ct-file-sheet-fg: light-dark(#18733a, #76d49d);
+  --ct-file-slides-bg: light-dark(#fdebdd, #3b2212);
+  --ct-file-slides-fg: light-dark(#a8460b, #ffaa70);
+  --ct-file-image-bg: light-dark(#f0e7fc, #2c1d45);
+  --ct-file-image-fg: light-dark(#7438bd, #c9a6ff);
+  --ct-file-video-bg: light-dark(#fce6f0, #3d1628);
+  --ct-file-video-fg: light-dark(#ad2156, #ff92c0);
+  --ct-file-audio-bg: light-dark(#dcf2f7, #0f3039);
+  --ct-file-audio-fg: light-dark(#0a6a80, #74d6ec);
+  --ct-file-archive-bg: light-dark(#f3eae1, #33251a);
+  --ct-file-archive-fg: light-dark(#83552f, #ddae84);
+  --ct-file-text-bg: light-dark(#e9ecf2, #232838);
+  --ct-file-text-fg: light-dark(#454e64, #b8c0d3);
+  --ct-file-email-bg: light-dark(#fcf0d6, #3a2c0e);
+  --ct-file-email-fg: light-dark(#855300, #f3c265);
+  --ct-file-form-bg: light-dark(#eceffe, #252c5a);
+  --ct-file-form-fg: light-dark(#3446c9, #a9b4ff);
+
+  --ct-color-folder: light-dark(#7584ec, #9da9f5);
+  --ct-color-folder-on-tile: light-dark(#5566e3, #9da9f5);
+
+  --ct-avatar-0: #3b4fd8;
+  --ct-avatar-1: #0a7266;
+  --ct-avatar-2: #7438bd;
+  --ct-avatar-3: #ad2156;
+  --ct-avatar-4: #8f4a0b;
+  --ct-avatar-5: #18733a;
+  --ct-avatar-6: #1b5aab;
+  --ct-avatar-7: #50586b;
+
+  --ct-space-0: 0px;
+  --ct-space-1: 4px;
+  --ct-space-2: 8px;
+  --ct-space-3: 12px;
+  --ct-space-4: 16px;
+  --ct-space-5: 20px;
+  --ct-space-6: 24px;
+  --ct-space-8: 32px;
+  --ct-space-10: 40px;
+  --ct-space-12: 48px;
+  --ct-space-16: 64px;
+
+  --ct-radius-sm: 6px;
+  --ct-radius-md: 10px;
+  --ct-radius-lg: 16px;
+  --ct-radius-pill: 999px;
+
+  --ct-elevation-1: 0 1px 2px rgba(23, 27, 39, 0.06), 0 1px 1px rgba(23, 27, 39, 0.04);
+  --ct-elevation-2: 0 4px 12px -2px rgba(23, 27, 39, 0.1), 0 2px 4px rgba(23, 27, 39, 0.05);
+  --ct-elevation-3: 0 16px 40px -8px rgba(23, 27, 39, 0.2), 0 4px 10px rgba(23, 27, 39, 0.06);
+
+  --ct-font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ct-font-display: 650 32px/40px var(--ct-font-family);
+  --ct-tracking-display: -0.02em;
+  --ct-font-title: 600 24px/32px var(--ct-font-family);
+  --ct-tracking-title: -0.015em;
+  --ct-font-section: 600 16px/24px var(--ct-font-family);
+  --ct-tracking-section: -0.005em;
+  --ct-font-body: 400 14px/20px var(--ct-font-family);
+  --ct-tracking-body: 0;
+  --ct-font-body-strong: 550 14px/20px var(--ct-font-family);
+  --ct-tracking-body-strong: 0;
+  --ct-font-meta: 500 12px/16px var(--ct-font-family);
+  --ct-tracking-meta: 0.005em;
+
+  --ct-motion-fast: 150ms;
+  --ct-motion-base: 200ms;
+  --ct-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --ct-focus-width: 2px;
+  --ct-focus-offset: 2px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  @include dark-elevation;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark-elevation;
+  }
+}

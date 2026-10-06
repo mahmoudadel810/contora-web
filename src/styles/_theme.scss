@@ -1,0 +1,118 @@
+@use '@angular/material' as mat;
+@use './theme-colors' as ct;
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: ct.$primary-palette,
+        tertiary: ct.$tertiary-palette,
+        theme-type: color-scheme,
+      ),
+      typography: (
+        plain-family: 'Inter Variable',
+        brand-family: 'Inter Variable',
+        regular-weight: 400,
+        medium-weight: 500,
+        bold-weight: 600,
+      ),
+      density: 0,
+    )
+  );
+  @include mat.theme-overrides(
+    (
+      primary: var(--ct-color-primary),
+      on-primary: var(--ct-color-on-primary),
+      background: var(--ct-color-bg),
+      on-background: var(--ct-color-text),
+      surface: var(--ct-color-surface),
+      on-surface: var(--ct-color-text),
+      on-surface-variant: var(--ct-color-text-secondary),
+      outline: var(--ct-color-control-border),
+      outline-variant: var(--ct-color-border),
+      surface-container-lowest: var(--ct-color-surface),
+      surface-container-low: var(--ct-color-surface-hover),
+      surface-container: var(--ct-color-surface-sunken),
+      surface-container-high: var(--ct-color-surface-container-high),
+      surface-container-highest: var(--ct-color-surface-container-highest),
+      surface-variant: var(--ct-color-surface-container-highest),
+      inverse-surface: var(--ct-color-inverse-surface),
+      inverse-on-surface: var(--ct-color-on-inverse-surface),
+      primary-container: var(--ct-color-primary-soft),
+      on-primary-container: var(--ct-color-on-primary-soft),
+      tertiary-container: var(--ct-color-accent-soft),
+      on-tertiary-container: var(--ct-color-on-accent-soft),
+      secondary-container: var(--ct-color-surface-selected),
+      on-secondary-container: var(--ct-color-on-primary-soft),
+      error: var(--ct-color-danger),
+      on-error: var(--ct-color-on-danger),
+      error-container: var(--ct-color-danger-soft),
+      on-error-container: var(--ct-color-danger),
+    )
+  );
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--ct-radius-md),
+      outlined-container-shape: var(--ct-radius-md),
+      protected-container-shape: var(--ct-radius-md),
+      text-container-shape: var(--ct-radius-md),
+    )
+  );
+  @include mat.menu-overrides(
+    (
+      container-color: var(--ct-color-surface-raised),
+    )
+  );
+  @include mat.dialog-overrides(
+    (
+      container-color: var(--ct-color-surface-raised),
+      subhead-weight: 600,
+      subhead-color: var(--ct-color-text),
+      supporting-text-color: var(--ct-color-text-secondary),
+    )
+  );
+  @include mat.card-overrides(
+    (
+      title-text-weight: 600,
+      subtitle-text-weight: 400,
+      subtitle-text-color: var(--ct-color-text-secondary),
+    )
+  );
+  @include mat.sidenav-overrides(
+    (
+      container-shape: 0,
+      content-background-color: var(--ct-color-bg),
+    )
+  );
+  @include mat.strong-focus-indicators(
+    (
+      border-color: var(--ct-color-focus),
+      border-width: var(--ct-focus-width),
+      border-radius: var(--ct-radius-sm),
+    )
+  );
+}
+
+.mat-mdc-button-base.danger {
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--ct-color-danger),
+      filled-label-text-color: var(--ct-color-on-danger),
+      filled-state-layer-color: var(--ct-color-on-danger),
+      filled-ripple-color: color-mix(in srgb, var(--ct-color-on-danger) 12%, transparent),
+      protected-container-color: var(--ct-color-danger),
+      protected-label-text-color: var(--ct-color-on-danger),
+      text-label-text-color: var(--ct-color-danger),
+      outlined-label-text-color: var(--ct-color-danger),
+    )
+  );
+}
+
+.mat-mdc-button-base.cdk-program-focused {
+  --mat-button-text-focus-state-layer-opacity: 0;
+  --mat-button-filled-focus-state-layer-opacity: 0;
+  --mat-button-outlined-focus-state-layer-opacity: 0;
+  --mat-button-protected-focus-state-layer-opacity: 0;
+  --mat-button-tonal-focus-state-layer-opacity: 0;
+  --mat-icon-button-focus-state-layer-opacity: 0;
+}

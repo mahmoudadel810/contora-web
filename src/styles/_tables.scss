@@ -1,0 +1,99 @@
+table.full {
+  width: 100%;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+
+@media (max-width: 599.98px) {
+  table.stack-table {
+    display: block;
+    border-collapse: separate;
+    background: transparent;
+  }
+  table.stack-table > thead,
+  table.stack-table > tbody {
+    display: block;
+  }
+  table.stack-table > thead > tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+    height: auto;
+    min-height: 0;
+    padding: 0 12px;
+  }
+  table.stack-table > thead > tr > th {
+    display: block;
+    border: 0;
+    padding: 4px 0;
+  }
+  table.stack-table > thead > tr > th:not(.stack-keep) {
+    display: none;
+  }
+  table.stack-table > thead > tr:not(:has(> th.stack-keep)) {
+    display: none;
+  }
+  table.stack-table > tbody > tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    height: auto;
+    min-height: 0;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--mat-sys-outline-variant);
+    border-radius: 12px;
+    background: var(--mat-sys-surface);
+  }
+  table.stack-table > tbody > tr > td {
+    display: flow-root;
+    order: 3;
+    flex: 1 1 100%;
+    min-width: 0;
+    min-height: 0;
+    border: 0;
+    padding: 2px 0 2px calc(7rem + 8px);
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  table.stack-table > tbody > tr > td[data-label]::before {
+    content: attr(data-label);
+    float: left;
+    width: 7rem;
+    margin-left: calc(-7rem - 8px);
+    font: var(--mat-sys-label-medium);
+    line-height: inherit;
+    opacity: 0.7;
+  }
+  table.stack-table > tbody > tr > td:is(.stack-title, .stack-inline, .stack-actions, .stack-full) {
+    padding-left: 0;
+  }
+  table.stack-table
+    > tbody
+    > tr
+    > td:is(.stack-title, .stack-inline, .stack-actions, .stack-full)::before {
+    content: none;
+  }
+  table.stack-table > tbody > tr > td.stack-inline {
+    order: 0;
+    flex: 0 0 auto;
+    width: auto;
+  }
+  table.stack-table > tbody > tr > td.stack-title {
+    order: 1;
+    flex: 1 1 0;
+    font: var(--mat-sys-title-small);
+  }
+  table.stack-table > tbody > tr > td.stack-actions {
+    order: 2;
+    flex: 0 0 auto;
+    width: auto;
+  }
+  table.stack-table > tbody > tr > td.stack-actions:empty,
+  table.stack-table > tbody > tr > td.stack-omit {
+    display: none;
+  }
+}
