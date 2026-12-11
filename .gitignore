@@ -45,3 +45,5 @@ Thumbs.db
 
 # E2E
 e2e/screenshots/
+.vercel
+.env.local
