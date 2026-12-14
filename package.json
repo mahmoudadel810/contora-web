@@ -16,6 +16,9 @@
     "e2e": "node e2e/run.mjs"
   },
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "packageManager": "pnpm@11.20.0",
   "dependencies": {
     "@angular/cdk": "^22.3.2",
